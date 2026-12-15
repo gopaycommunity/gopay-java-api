@@ -106,7 +106,12 @@ public class PayerContact {
     public String toString() {
         return String.format(
                 "PayerContact [firstName=%s, lastName=%s, email=%s, phoneNumber=%s, city=%s, street=%s, postalCode=%s, countryCode=%s]",
-                firstName, lastName, email, phoneNumber, city, street, postalCode, countryCode);
+                redact(firstName), redact(lastName), redact(email), redact(phoneNumber), redact(city), redact(street),
+                redact(postalCode), countryCode);
+    }
+
+    private static String redact(String value) {
+        return value == null ? null : "***";
     }
 
     public static PayerContact build(String firstName, String lastName) {

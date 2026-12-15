@@ -106,7 +106,19 @@ public class PayerPaymentCard {
     public String toString() {
         return String
                 .format("PayerPaymentCard [cardNumber=%s, cardExpiration=%s, cardBrand=%s, cardIssuerCountry=%s, cardIssuerBank=%s, cardToken=%s, threeDResult=%s, cardFingerPrint=%s]",
-                        cardNumber, cardExpiration, cardBrand, cardIssuerCountry, cardIssuerBank, cardToken, threeDResult, cardFingerPrint);
+                        maskCardNumber(cardNumber), redact(cardExpiration), cardBrand, cardIssuerCountry, cardIssuerBank,
+                        redact(cardToken), threeDResult, redact(cardFingerPrint));
+    }
+
+    private static String redact(String value) {
+        return value == null ? null : "***";
+    }
+
+    private static String maskCardNumber(String number) {
+        if (number == null) {
+            return null;
+        }
+        return number.length() > 4 ? "***" + number.substring(number.length() - 4) : "***";
     }
     
     
