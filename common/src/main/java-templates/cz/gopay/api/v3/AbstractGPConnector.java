@@ -81,9 +81,7 @@ public abstract class AbstractGPConnector implements IGPConnector {
 			accessToken = simple.loginApplication(AuthHeader.build(clientId, clientCredentials),
 					OAuth.GRANT_TYPE_CLIENT_CREDENTIALS, scope != null ? scope : OAuth.SCOPE_PAYMENT_ALL);
 			
-			logger.info(
-					getClass().getSimpleName() + ": get-token [" + clientId + "] -> [" + accessToken.getAccessToken()
-							+ "]");
+			logger.info(getClass().getSimpleName() + ": get-token [" + clientId + "] -> OK");
 			
 		} catch (WebApplicationException e) {
 			logger.fatal(getClass().getSimpleName() + ": get-token Error [" + clientId + "] RC ["
@@ -97,7 +95,7 @@ public abstract class AbstractGPConnector implements IGPConnector {
 	@Override
 	public Payment createPayment(BasePayment payment) throws GPClientException {
 		try {
-			logger.info(getClass().getSimpleName() + ": create-payment payer[" + payment.getPayer() + "] -> ["
+			logger.info(getClass().getSimpleName() + ": create-payment order[" + payment.getOrderNumber() + "] -> ["
 					+ payment.getTarget() + "]");
 			
 			PaymentClient paymentClient = createRESTClientProxy(apiUrl, PaymentClient.class);
@@ -107,7 +105,7 @@ public abstract class AbstractGPConnector implements IGPConnector {
 					payment);
 			
 		} catch (WebApplicationException e) {
-			logger.fatal(getClass().getSimpleName() + ": create-payment Error [" + payment.getPayer() + "] -> ["
+			logger.fatal(getClass().getSimpleName() + ": create-payment Error order[" + payment.getOrderNumber() + "] -> ["
 							+ payment.getTarget() + "] RC [" + e.getResponse().getStatus() + "] Ex: " + e.getResponse()
 							.getStatusInfo(),
 					e);
