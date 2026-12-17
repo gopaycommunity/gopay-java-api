@@ -3,6 +3,7 @@
 	<groupId>cz.gopay</groupId>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<jackson.version>2.22.3</jackson.version>
 	</properties>
 	<artifactId>gp-java-api-v3-parent</artifactId>
 	<version>3.10.0</version>
@@ -50,9 +51,11 @@
 				<version>2.25.4</version>
 			</dependency>
 			<dependency>
-				<groupId>com.fasterxml.jackson.jakarta.rs</groupId>
-				<artifactId>jackson-jakarta-rs-json-provider</artifactId>
-				<version>2.20.0</version>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>${jackson.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
