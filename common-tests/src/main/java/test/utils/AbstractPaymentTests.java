@@ -203,16 +203,13 @@ public abstract class AbstractPaymentTests implements RestClientTest {
 	protected void testGenerateStatement(IGPConnector connector) {
 		AccountStatement accountStatement = new AccountStatement();
 		
+		// The API no longer generates statements for old periods, so use the last 7 days.
 		Calendar calendar = Calendar.getInstance();
-		calendar.set(Calendar.YEAR, 2016);
-		calendar.set(Calendar.MONTH, 2);
-		calendar.set(Calendar.DAY_OF_MONTH, 1);
-		accountStatement.setDateFrom(calendar.getTime());
-		
-		calendar.set(Calendar.YEAR, 2016);
-		calendar.set(Calendar.MONTH, 4);
-		calendar.set(Calendar.DAY_OF_MONTH, 1);
+		calendar.add(Calendar.DAY_OF_MONTH, -1);
 		accountStatement.setDateTo(calendar.getTime());
+
+		calendar.add(Calendar.DAY_OF_MONTH, -7);
+		accountStatement.setDateFrom(calendar.getTime());
 		
 		accountStatement.setGoID(TestUtils.GOID);
 		accountStatement.setCurrency(Currency.CZK);
